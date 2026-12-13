@@ -14,15 +14,15 @@ Flashcard decks for SoloDrill, a terminal spaced-repetition tool. The decks are 
 solodrill import https://mattpsullivan.github.io/solodrill-decks/the-rust-programming-language.zip
 ```
 
-The zip's file name becomes the course name. Importing the same zip again updates the cards and keeps your review history.
+Each zip carries its course id in `solodrill.toml`. Importing the same zip again updates the cards and keeps your review history.
 
 ## Layout
 
-- `decks/<name>/`: one folder per deck. Chapter files in bookcards markdown, a README and a LICENSE.
+- `decks/<name>/`: one folder per deck. Chapter files in bookcards markdown, a README, a LICENSE and a `solodrill.toml` that fixes the course id.
 - `docs/<name>.zip`: the published zip, served by GitHub Pages.
 - `scripts/make_zips.py`: rebuilds every zip from `decks/`. Run it after editing a deck and commit the result.
 
-A deck's folder name must not change after it is published. Card ids include the course name, so a rename resets review history for everyone who imported it.
+The `id` in a deck's `solodrill.toml` must not change after it is published. Card ids include it, so a change resets review history for everyone who imported the deck.
 
 ## Licenses
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build docs/<deck>.zip for every folder in decks/.
 
-The zip name is the course name `solodrill import` installs, so a deck's
-folder name must not change once people have imported it: card ids, and the
-review history kept against them, include the course name.
+Each deck's `solodrill.toml` holds the course id `solodrill import` installs.
+That id must not change once people have imported the deck: card ids, and the
+review history kept against them, include it.
 
 Zips are reproducible: sorted entries, fixed timestamps, fixed permissions.
 """
@@ -29,9 +29,10 @@ def build(deck: Path, out: Path) -> int:
 def main() -> int:
     decks = sorted(p for p in (ROOT / "decks").iterdir() if p.is_dir())
     for deck in decks:
-        if not (deck / "LICENSE").is_file():
-            print(f"{deck.name}: no LICENSE file; not built", file=sys.stderr)
-            return 1
+        for required in ("LICENSE", "solodrill.toml"):
+            if not (deck / required).is_file():
+                print(f"{deck.name}: no {required} file; not built", file=sys.stderr)
+                return 1
         out = ROOT / "docs" / f"{deck.name}.zip"
         count = build(deck, out)
         print(f"{out.relative_to(ROOT)}: {count} files")
